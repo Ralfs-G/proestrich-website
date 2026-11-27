@@ -1,0 +1,170 @@
+/* Tablets and below (768px) */
+@media (max-width: 768px) {
+  /* General mobile header adjustments */
+  .Virsraksti {
+    padding-top: 5px; /* Smaller initial padding */
+  }
+  .logo {
+    width: 70px; /* Smaller initial logo */
+  }
+  .Virsraksti h1 {
+    font-size: 26px; /* Smaller initial H1 */
+  }
+  .Virsraksti p {
+    display: none; /* Hide slogan by default on mobile */
+  }
+  .header-row {
+    grid-template-columns: 1fr; /* Stack header elements */
+    gap: 10px;
+  }
+  nav {
+    flex-wrap: nowrap; /* Force navigation items into a single row */
+    gap: 8px; /* Reduce space between nav items */
+    overflow-x: auto; /* Allow horizontal scrolling if content is too wide, though reduced size should prevent it */
+    -webkit-overflow-scrolling: touch; /* Smooth scrolling on iOS */
+  }
+  nav a {
+    font-size: 14px; /* Smaller font size for nav links */
+    padding: 2px 2px; /* Reduce padding for nav links */
+  }
+
+  /* Scrolled state for mobile */
+  .main-header-container.scrolled .Virsraksti {
+    padding-top: 0; /* Even smaller padding when scrolled */
+    height: auto; /* Allow header-row to shrink based on content */
+    min-height: 0; /* Ensure no minimum height is enforced on header-row */
+    gap: 0; /* Remove gap to collapse white space fully */
+  }
+  .main-header-container.scrolled .logo {
+    width: 50px; /* Even smaller logo when scrolled */
+  }
+  .main-header-container.scrolled .Virsraksti h1 {
+    font-size: 18px; /* Even smaller H1 when scrolled */
+  }
+  /* .Virsraksti p is already display: none, so no change needed for scrolled state */
+
+  /* Ensure the header-row itself collapses smoothly */
+  .main-header-container.scrolled .header-spacer {
+    display: none; /* Hide empty spacer on scroll to save height */
+  }
+
+  .main-header-container.scrolled .lang-wrapper {
+    opacity: 0;
+    visibility: hidden;
+    max-height: 0;    /* Collapse height smoothly */
+    height: 0;        /* Ensure height collapses */
+    min-height: 0;    /* Prevent min-height from holding space */
+    margin: 0;        /* Remove margins smoothly */
+    padding: 0;       /* Remove padding smoothly */
+    pointer-events: none; /* Prevent interaction during/after fade */
+  }
+
+  .main-header-container { 
+    background-color: white !important; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08) !important; 
+  }
+  nav { 
+    background-color: #e3c24a !important; 
+  }
+
+/* Šis piespiedīs headeri reāli palikt augšā uz telefona */
+.main-header-container {
+  position: fixed !important; /* Noliek headeri virs visa satura */
+  top: 0 !important;          /* Pielīmē pašu augšējo malu */
+  left: 0 !important;         /* Pielīmē pie kreisās malas */
+  width: 100% !important;     /* Liek izstiepties pa visu ekrāna platumu */
+  z-index: 9999 !important;   /* Lai neviens lapas saturs nepārklātos pāri headerim */
+  transition: all 0.3s ease;  /* Lai tie izmēri, ko tu maini uz .scrolled, saraujas plūstoši, nevis raustoties */
+}
+
+  /* Existing rules */
+  .pamatteksts {
+    flex-direction: column;
+    align-items: center;
+  }
+  .review {
+    width: 300px; /* Make review cards a bit smaller */
+  }
+  .contact-info {
+    text-align: center;
+  }
+  /* Ensure Pakalpojumi cards stack in 1 column and match other card widths */
+  .services-grid {
+    grid-template-columns: 1fr !important;
+    justify-items: center;
+  }
+  .service-card {
+    max-width: 305px; /* Matches the max-width of .pamatteksts cards for consistency */
+    width: 100%;
+  }
+}
+
+/* Small tablets and large phones (600px) */
+@media (max-width: 600px) {
+  .cookie-banner {
+    flex-direction: column; /* Stack text and button vertically on small screens */
+    padding: 15px 10px;
+  }
+}
+
+/* Small phones (480px) */
+@media (max-width: 480px) {
+  /* Further reduce header elements for very small screens */
+  .logo {
+    width: 60px; /* Smaller logo */
+  }
+  .Virsraksti h1 {
+    font-size: 22px; /* Smaller H1 */
+  }
+}
+
+@media (max-width: 768px) {
+    #Thumbnail {
+        /* Nobīda visu bildes sekciju uz leju tieši zem baltā headera */
+        margin-top: 140px !important; /* Ja par daudz/maz, pamaini šo ciparu */
+    }
+    #Thumbnail img {
+        height: 250px !important;    
+        object-fit: cover !important; 
+        object-position: center !important; 
+    }
+}
+
+/* =======================================================
+   MOBILE HEADER FIX - REZERVĒTS TIKAI TELEFONIEM
+   ======================================================= */
+@media (max-width: 768px) {
+
+  /* 1. Galvenais rāmis uz telefona vienmēr ir balts */
+  .main-header-container,
+  :has(#Thumbnail) .main-header-container,
+  :has(#Thumbnail) .main-header-container.scrolled {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    z-index: 9999 !important;
+    background-color: white !important;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08) !important;
+  }
+
+  /* 2. Navigācija uz telefona vienmēr ir dzeltena */
+  nav,
+  .main-header-container nav,
+  :has(#Thumbnail) .main-header-container nav,
+  :has(#Thumbnail) .main-header-container.scrolled nav {
+    background-color: #e3c24a !important;
+  }
+
+  /* 3. Valodas poga uz telefona vienmēr ir balta */
+  #lang-btn,
+  .main-header-container #lang-btn,
+  :has(#Thumbnail) .main-header-container #lang-btn,
+  :has(#Thumbnail) .main-header-container.scrolled #lang-btn {
+    background-color: #ffffff !important;
+  }
+
+  /* 4. Tā kā saturs vairs nepalien zem headera, noņemam veco margin-top */
+  #Thumbnail {
+    padding-top: 75px !important;
+  }
+}
